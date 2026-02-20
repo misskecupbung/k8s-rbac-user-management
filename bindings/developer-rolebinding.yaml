@@ -1,0 +1,19 @@
+# Bind developer role to user and group
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: developer-binding
+  namespace: development
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: developer
+subjects:
+# Bind to specific user
+- kind: User
+  name: andy
+  apiGroup: rbac.authorization.k8s.io
+# Bind to group (all users with O=developers in certificate)
+- kind: Group
+  name: developers
+  apiGroup: rbac.authorization.k8s.io
